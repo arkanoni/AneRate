@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AneRate — Rating MyAnimeGweh</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">Ane<span>Rate</span></a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari judul anime / film..." />
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <button class="nav-tab active" data-view="all">
+          Semua (<span id="allCount">0</span>)
+        </button>
+        <button class="nav-tab" data-view="watching">
+          On Watch (<span id="watchingCount">0</span>)
+        </button>
+        <button class="nav-tab" data-view="done">
+          Sudah Ditonton (<span id="doneCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <section class="hero" id="heroSection">
+        <div class="container hero-content">
+        <div class="hero-text" id="heroSlideContent"></div>
+
+        <div class="hero-controls">
+            <button class="hero-arrow" id="heroPrev" aria-label="Slide Sebelumnya">‹</button>
+            <div class="hero-dots" id="heroDots"></div>
+            <button class="hero-arrow" id="heroNext" aria-label="Slide Berikutnya">›</button>
+        </div>
+        </div>
+    </section>
+  </section>
+
+  <main class="container main-section">
+    <div class="toolbar">
+      <h2 id="sectionTitle">Semua Katalog</h2>
+      <div class="genre-filters" id="genreFilters">
+        <button class="filter-btn active" data-genre="All">Semua</button>
+        <button class="filter-btn" data-genre="Action">Action</button>
+        <button class="filter-btn" data-genre="Adventure">Adventure</button>
+        <button class="filter-btn" data-genre="Comedy">Comedy</button>
+        <button class="filter-btn" data-genre="Drama">Drama</button>
+        <button class="filter-btn" data-genre="Fantasy">Fantasy</button>
+        <button class="filter-btn" data-genre="Gore">Gore</button>
+        <button class="filter-btn" data-genre="Harem">Harem</button>
+        <button class="filter-btn" data-genre="Love Polygon">Love Polygon</button>
+        <button class="filter-btn" data-genre="Magic">Magic</button>
+        <button class="filter-btn" data-genre="Mecha">Mecha</button>
+        <button class="filter-btn" data-genre="Military">Military</button>
+        <button class="filter-btn" data-genre="Mystery">Mystery</button>
+        <button class="filter-btn" data-genre="Mythology">Mythology</button>
+        <button class="filter-btn" data-genre="Parody">Parody</button>
+        <button class="filter-btn" data-genre="Psychological">Psychological</button>
+        <button class="filter-btn" data-genre="Romance">Romance</button>
+        <button class="filter-btn" data-genre="School">School</button>
+        <button class="filter-btn" data-genre="Sci-Fi">Sci-Fi</button>
+        <button class="filter-btn" data-genre="Seinen">Seinen</button>
+        <button class="filter-btn" data-genre="Shounen">Shounen</button>
+        <button class="filter-btn" data-genre="Slice of Life">Slice of Life</button>
+        <button class="filter-btn" data-genre="Sports">Sports</button>
+        <button class="filter-btn" data-genre="Super Power">Super Power</button>
+        <button class="filter-btn" data-genre="Survival">Survival</button>
+        <button class="filter-btn" data-genre="Suspense">Suspense</button>
+        <button class="filter-btn" data-genre="Team Sports">Team Sports</button>
+        <button class="filter-btn" data-genre="Urban Fantasy">Urban Fantasy</button>
+</div>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+    <p class="empty-state hidden" id="emptyState">Tidak ada judul yang cocok dengan pencarian atau filter.</p>
+  </main>
+
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">✕</button>
+      <div class="modal-body">
+        <img id="modalPoster" src="" alt="Poster" />
+        <div class="modal-info">
+          <span class="modal-genre" id="modalGenre"></span>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-year" id="modalYear"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="status-editor">
+            <label for="statusSelect">Status Tontonan</label>
+            <select id="statusSelect">
+              <option value="plan">Belum Ditonton</option>
+              <option value="watching">On Watch</option>
+              <option value="done">Sudah Ditonton</option>
+            </select>
+          </div>
+
+          <div class="rating-editor">
+            <label for="ratingSlider">
+              Rating Kamu: <strong id="ratingValueDisplay">0.0</strong> / 10
+            </label>
+            <input type="range" id="ratingSlider" min="0" max="10" step="0.1" />
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-primary" id="saveModalBtn">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>AneRate - Rating MyAnimeGweh</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
